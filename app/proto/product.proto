@@ -1,0 +1,73 @@
+syntax = "proto3";
+
+package product;
+
+// Servicio de gestión de productos
+service ProductService {
+  // Crear un nuevo producto
+  rpc CreateProduct (CreateProductRequest) returns (ProductResponse);
+  
+  // Obtener un producto por ID
+  rpc GetProduct (GetProductRequest) returns (ProductResponse);
+  
+  // Listar todos los productos
+  rpc ListProducts (ListProductsRequest) returns (ListProductsResponse);
+  
+  // Actualizar un producto existente
+  rpc UpdateProduct (UpdateProductRequest) returns (ProductResponse);
+  
+  // Eliminar un producto por ID
+  rpc DeleteProduct (DeleteProductRequest) returns (DeleteProductResponse);
+}
+
+// Representación de un producto en formato Protobuf
+message ProductMessage {
+  int32 id = 1;
+  string nombre = 2;
+  string descripcion = 3;
+  double precio = 4;
+}
+
+// Mensaje para crear un producto
+message CreateProductRequest {
+  string nombre = 1;
+  string descripcion = 2;
+  double precio = 3;
+}
+
+// Mensaje para obtener un producto por ID
+message GetProductRequest {
+  int32 id = 1;
+}
+
+// Mensaje para listar productos (puede expandirse para filtros/paginación)
+message ListProductsRequest {}
+
+// Respuesta que contiene la lista de productos
+message ListProductsResponse {
+  repeated ProductMessage products = 1;
+}
+
+// Mensaje para actualizar un producto existente
+message UpdateProductRequest {
+  int32 id = 1;
+  string nombre = 2;
+  string descripcion = 3;
+  double precio = 4;
+}
+
+// Mensaje para eliminar un producto por ID
+message DeleteProductRequest {
+  int32 id = 1;
+}
+
+// Respuesta a la eliminación de un producto
+message DeleteProductResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+// Respuesta estándar que devuelve un único producto
+message ProductResponse {
+  ProductMessage product = 1;
+}
